@@ -1,0 +1,60 @@
+{
+  "budget": 200,
+  "facts": [
+    {
+      "id": "load",
+      "terms": [
+        "schedule",
+        "member"
+      ],
+      "text": "Applied load is 8 kN.",
+      "source": "Schedule p.2"
+    },
+    {
+      "id": "limit",
+      "terms": [
+        "member",
+        "capacity"
+      ],
+      "text": "Limit is 10 kN.",
+      "source": "Design note p.4",
+      "issue": "maximum load",
+      "position": "10 kN"
+    },
+    {
+      "id": "length",
+      "terms": [
+        "cable"
+      ],
+      "text": "Cable length is 7 m.",
+      "source": "Plan p.3"
+    },
+    {
+      "id": "update",
+      "terms": [
+        "revision"
+      ],
+      "text": "Revised limit is 9 kN.",
+      "source": "Addendum p.1",
+      "issue": "maximum load",
+      "position": "9 kN"
+    }
+  ],
+  "checks": [
+    {
+      "query": "schedule",
+      "expected": [
+        "load",
+        "limit",
+        "update"
+      ]
+    },
+    {
+      "query": "cable route",
+      "expected": [
+        "length"
+      ]
+    }
+  ],
+  "query": "member schedule"
+}
